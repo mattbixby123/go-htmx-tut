@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <title>Go HTMX</title>
+</head>
+<body>
+  <h1>WOOOOOO</h1>
+  <ul id="todo-list">
+    {{range .Todos}} {{block "todo-list-element" .}}
+
+    <li class="rounded-lg border bg-card text-card-foreground shadow-sm p-2 font-medium my-4">{{.Message}}</li>
+    {{end}} {{end}}
+  </ul>
+
+  <form hx-swap="beforeend" hx-target="#todo-list" hx-post="/add-todo">
+    <label for="message">Message</label>
+    <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" type="text" id="message" name="message">
+    <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-500 text-white px-4 py-2 mt-2" type="submit">Create</button>
+  </form>
+</body>
+</html>
